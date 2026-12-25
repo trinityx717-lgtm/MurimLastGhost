@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Murim: The Last Ghost</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100e12;color:#eee;
+ font-family:Georgia,serif;text-align:center;
+}
+header{
+ padding:28px 12px;
+ background:linear-gradient(#310b13,#100e12);
+}
+h1{color:#c52d3e;font-size:30px}
+.subtitle{color:#aaa}
+.panel{
+ margin:18px auto;padding:22px;
+ width:90%;max-width:500px;
+ background:#201b20;border:1px solid #59303a;
+ border-radius:12px;
+}
+h2{color:#d64a55}
+button{
+ display:block;width:100%;padding:14px;
+ margin:10px 0;background:#571b27;
+ color:white;border:1px solid #a34a55;
+ border-radius:8px;font-size:16px;
+}
+button:active{background:#a52b3b}
+.stats{color:#dca6a6;line-height:2}
+#story{line-height:1.8;color:#ddd}
+</style>
+</head>
+<body>
+<header>
+<h1>MURIM</h1>
+<div class="subtitle">THE LAST GHOST</div>
+</header>
+
+<div class="panel">
+<h2>The Last Ghost</h2>
+<p class="stats">
+Level: <span id="level">1</span><br>
+Health: <span id="hp">100</span><br>
+Cultivation: <span id="cult">Mortal Realm</span><br>
+Gold: <span id="gold">50</span>
+</p>
+</div>
+
+<div class="panel">
+<h2 id="chapter">Chapter I: The Forgotten Road</h2>
+<p id="story">
+A cold wind crosses the forgotten mountains.
+A mysterious young swordsman walks alone.
+Nobody knows his name. Nobody knows his past.
+They only call him... The Last Ghost.
+<br><br>
+You arrive at a deserted village.
+Three paths await you.
+</p>
+<div id="choices">
+<button onclick="choose(1)">Enter the abandoned village</button>
+<button onclick="choose(2)">Follow the mountain road</button>
+<button onclick="choose(3)">Visit the nearby sect</button>
+</div>
+</div>
+
+<script>
+let hp=100,level=1,gold=50;
+function update(){
+ document.getElementById("hp").textContent=hp;
+ document.getElementById("level").textContent=level;
+ document.getElementById("gold").textContent=gold;
+}
+function show(title,story,buttons){
+ document.getElementById("chapter").textContent=title;
+ document.getElementById("story").textContent=story;
+ let box=document.getElementById("choices");
+ box.innerHTML="";
+ buttons.forEach(b=>{
+ let btn=document.createElement("button");
+ btn.textContent=b.text;
+ btn.onclick=b.action;
+ box.appendChild(btn);
+ });
+}
+function choose(n){
+ if(n===1){
+ show("The Abandoned Village",
+ "The village is silent. An old martial artist sits beneath a dead tree. He looks at you and says: 'Your eyes carry an old secret.'",
+ [
+ {text:"Ask him about the Murim world",action:()=>village()},
+ {text:"Leave the village",action:()=>start()}
+ ]);
+ }
+ if(n===2){
+ show("The Mountain Road",
+ "A wandering warrior blocks your path. He challenges you to a duel.",
+ [
+ {text:"Accept the challenge",action:()=>fight()},
+ {text:"Avoid the warrior",action:()=>start()}
+ ]);
+ }
+ if(n===3){
+ show("The Forgotten Sect",
+ "An ancient sect stands before you. Its gates are covered in dust. A disciple approaches.",
+ [
+ {text:"Ask to join the sect",action:()=>join()},
+ {text:"Explore the surroundings",action:()=>village()}
+ ]);
+ }
+}
+function village(){
+ gold+=20;update();
+ show("The Old Martial Artist",
+ "The old man gives you 20 gold coins. 'The nine great sects rule this land, but something darker moves beneath them.'",
+ [{text:"Continue your journey",action:()=>start()}]);
+}
+function fight(){
+ show("The Duel",
+ "The warrior attacks. You gather your inner energy and defeat him in a difficult duel!",
+ [
+ {text:"Continue",action:()=>{
+ level++;gold+=30;hp=Math.min(100,hp+20);update();
+ show("Victory","Your strength grows. You have reached a new level.",[
+ {text:"Return to the crossroads",action:()=>start()}
+ ]);
+ }}
+ ]);
+}
+function join(){
+ show("The Sect",
+ "The elder examines your spirit. 'You may enter, stranger. But the road of cultivation is endless.'",
+ [
+ {text:"Begin cultivation",action:()=>{
+ level++;document.getElementById("cult").textContent="First Stage";
+ update();
+ show("Cultivation","Your cultivation advances. A new journey begins.",[
+ {text:"Continue",action:()=>start()}
+ ]);
+ }}
+ ]);
+}
+function start(){
+ show("The Forgotten Road",
+ "The world of Murim awaits. The nine sects, hidden masters and forgotten secrets are waiting for you.",
+ [
+ {text:"Explore the village",action:()=>choose(1)},
+ {text:"Walk into the mountains",action:()=>choose(2)},
+ {text:"Visit the sect",action:()=>choose(3)}
+ ]);
+}
+</script>
+</body>
+</html>
